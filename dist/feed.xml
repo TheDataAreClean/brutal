@@ -5,8 +5,32 @@
     <link>https://thedataareclean.com</link>
     <description>hello, i am arpit. i am curious about everything.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 15 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://thedataareclean.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>lately listening to: Expecting Better by If Books Could Kill</title>
+      <link>https://open.spotify.com/episode/0wt2vHSSCXUh9H1aE5rejS</link>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">lately:2026-11-28:listened:Expecting Better by If Books Could Kill</guid>
+    </item>
+    <item>
+      <title>lately writing: Punjabi Wedding Diaries: Day 1</title>
+      <link>https://musings.thedataareclean.com/notes/2026-11-15-pwd-1/</link>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">lately:2026-11-28:wrote:Punjabi Wedding Diaries: Day 1</guid>
+    </item>
+    <item>
+      <title>lately brewing: Washed Kenyan SL28/SL34 by Ordinary Coffee</title>
+      <link>https://standartmag.com/products/washed-kenyan-sl28-sl34</link>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">lately:2026-11-28:brewed:Washed Kenyan SL28/SL34 by Ordinary Coffee</guid>
+    </item>
+    <item>
+      <title>lately building: blocks</title>
+      <link>https://blocks.thedataareclean.com</link>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">lately:2026-11-28:built:blocks</guid>
+    </item>
     <item>
       <title>lately listening to: Illuminati by Sushin Shyam &amp; Dabzee, Aavesham</title>
       <link>https://youtu.be/tOM-nWPcR4U</link>
@@ -201,6 +225,14 @@
       <link>https://en.wikipedia.org/wiki/Formula_1:_Drive_to_Survive</link>
       <pubDate>Tue, 17 Mar 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">lately:2026-03-17:watched:Drive to Survive on Netflix</guid>
+    </item>
+    <item>
+      <title>playground: blocks</title>
+      <link>https://blocks.thedataareclean.com</link>
+      <description>small skills that keep ai in a supporting role.</description>
+      <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://blocks.thedataareclean.com</guid>
+      <media:content url="https://thedataareclean.com/assets/playground/blocks.webp" medium="image"/>
     </item>
     <item>
       <title>playground: memories</title>

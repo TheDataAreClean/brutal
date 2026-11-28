@@ -6,7 +6,9 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ## UNRELEASED
 
+- Lately: new listening, writing and brewing entries
 - Rolodex shows 5 links from different categories per flip (was one per category), and no link repeats within 3 flips
+- Playground: new blocks card (blocks.thedataareclean.com); all cards use latest website screenshots, retaken on the 1st of each month by a GitHub Action (`scripts/screenshot_playground.py`) that opens a PR. Sites with no new RSS item in 30 days keep their thumbnail
 - Playground: [thirty six] truths links to thirtysixtruths.com with a new screenshot
 
 ---
