@@ -2,6 +2,7 @@
 - listened: [Expecting Better by If Books Could Kill](https://open.spotify.com/episode/0wt2vHSSCXUh9H1aE5rejS)
 - wrote: [Punjabi Wedding Diaries: Part 1](https://musings.thedataareclean.com/notes/2026-11-15-pwd-1/)
 - brewed: [Washed Kenyan SL28/SL34 by Ordinary Coffee, Standart Membership](https://standartmag.com/products/washed-kenyan-sl28-sl34)
+- built: [blocks](https://blocks.thedataareclean.com)
 
 ## 2026-11-15
 - listened: [Illuminati by Sushin Shyam & Dabzee, Aavesham](https://youtu.be/tOM-nWPcR4U)
