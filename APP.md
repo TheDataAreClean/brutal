@@ -31,6 +31,10 @@ content/
     playground.md         ← external project cards
     ideas.md              ← rolodex links
     interests.md          ← curiosity tags
+scripts/
+  archive_lately.py             ← pre-commit hook: logs changed lately items to the archive
+  screenshot_playground.py      ← retakes playground thumbnails (monthly workflow)
+.github/workflows/              ← pages, lately reminder, playground screenshots
 template.html    ← shared HTML shell with {{placeholders}}
 style.css        ← all styling, design tokens at top
 script.js        ← theme, seasons, live data (Open-Meteo)
@@ -47,7 +51,7 @@ assets/
     play.png                      ← play page OG image, generated fresh every build
     work/<slug>.png                ← one per project, generated fresh every build
   playground/
-    *.webp                        ← playground card previews
+    *.webp                        ← playground card previews (site screenshots, refreshed monthly)
   projects/
     *.webp / *.gif                ← case study images
   og-image.png                    ← copied from monthly/ at build time (home only)
@@ -168,6 +172,8 @@ In `content/play/playground.md`. One card per line:
 ```
 [Name](https://url) | image.webp | one-line description | year
 ```
+
+Thumbnails are screenshots of the live sites at 1146×716 (the 16:10 card ratio), kept in `assets/playground/`. `scripts/screenshot_playground.py` retakes them (`pip install playwright`, `playwright install chromium`, or set `CHROMIUM_PATH`; `--only image.webp` for one card) and the monthly workflow runs it. A site is skipped, keeping its current thumbnail, when its RSS/Atom feed (found via `<link rel="alternate">`, else `feed.xml`, `rss.xml`, `index.xml`) shows no item in the last 30 days; sites without a findable feed are always retaken. A new card needs only a line here plus its first screenshot (`--only`).
 
 ### Lately
 
@@ -404,12 +410,13 @@ The footer shows live Bengaluru data via [Open-Meteo](https://open-meteo.com/) (
 
 ## Deploy
 
-Three GitHub Actions workflows:
+Four GitHub Actions workflows:
 
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `pages.yml` | push to `main` | Runs `build.py`, deploys `dist/` to GitHub Pages |
 | `monthly-build.yml` | 1st of every month | Runs build with Pillow, commits updated `dist/` + OG image + favicon |
 | `lately-reminder.yml` | every Sunday 9am IST | Opens a GitHub issue to update `lately.md` (skips if one is already open) |
+| `playground-screenshots.yml` | 1st of every month, or manual | Runs `scripts/screenshot_playground.py`, rebuilds, and opens a PR (`bot/playground-screenshots`) with refreshed playground thumbnails. The repo needs Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" |
 
 Custom domain via `CNAME`. `dist/` is git-tracked and committed alongside source.

@@ -58,16 +58,21 @@ def _parse_date(text):
 
 
 def latest_item_date(feed_xml):
-    """Newest item date in an RSS or Atom feed, or None."""
+    """Newest date on an <item> (RSS) or <entry> (Atom) in a feed, or None.
+
+    Channel-level dates (lastBuildDate, feed <updated>) are ignored: they change on
+    every site rebuild even when nothing new was posted.
+    """
     root = ET.fromstring(feed_xml)
     dates = []
-    for el in root.iter():
-        tag = el.tag.rsplit('}', 1)[-1]
-        if tag in ('pubDate', 'published', 'updated', 'date') and el.text:
-            d = _parse_date(el.text)
-            if d:
-                dates.append(d)
-    # <updated>/<lastBuildDate> on the channel itself is not an item date; ignore it
+    for item in root.iter():
+        if item.tag.rsplit('}', 1)[-1] not in ('item', 'entry'):
+            continue
+        for el in item:
+            if el.tag.rsplit('}', 1)[-1] in ('pubDate', 'published', 'updated', 'date') and el.text:
+                d = _parse_date(el.text)
+                if d:
+                    dates.append(d)
     return max(dates) if dates else None
 
 
