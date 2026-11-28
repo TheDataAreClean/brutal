@@ -7,7 +7,7 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 ## UNRELEASED
 
 - Rolodex shows 5 links from different categories per flip (was one per category), and no link repeats within 3 flips
-- Playground: new blocks card (blocks.thedataareclean.com) using its og image; musings and memories thumbnails also use their og images
+- Playground: new blocks card (blocks.thedataareclean.com); all cards use latest website screenshots, retaken on the 1st of each month by a GitHub Action (`scripts/screenshot_playground.py`) that opens a PR
 - Playground: [thirty six] truths links to thirtysixtruths.com with a new screenshot
 
 ---
