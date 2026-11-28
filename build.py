@@ -1482,29 +1482,24 @@ def render_project_page(md, labels):
     )
 
 
-def _to_pubdate(date_str):
-    """Convert 'Mon YYYY', 'Month YYYY', or 'YYYY' to (datetime, RFC 822 string).
+FEED_TZ = '+0530'  # the site's timezone (Asia/Kolkata); content times are written in it
 
-    Uses the 1st of the month as convention for month-only dates,
-    and Jan 1st for year-only dates. Returns (None, None) if unparseable.
+
+def _to_pubdate(date_str):
+    """Convert a content date to (datetime, RFC 822 string).
+
+    Accepts 'YYYY-MM-DD HH:MM' (or 'T' between date and time) for an exact time in
+    FEED_TZ, plus the date-only forms 'YYYY-MM-DD', 'Mon YYYY', 'Month YYYY' and 'YYYY'.
+    Date-only forms get 00:00; month-only uses the 1st of the month and year-only
+    uses Jan 1st. Returns (None, None) if unparseable.
     """
     s = date_str.strip()
-    try:
-        dt = datetime.strptime(s, '%Y-%m-%d')
-        return dt, dt.strftime('%a, %d %b %Y 00:00:00 +0000')
-    except ValueError:
-        pass
-    for fmt in ('%b %Y', '%B %Y'):
+    for fmt in ('%Y-%m-%d %H:%M', '%Y-%m-%dT%H:%M', '%Y-%m-%d', '%b %Y', '%B %Y', '%Y'):
         try:
             dt = datetime.strptime(s, fmt)
-            return dt, dt.strftime('%a, %d %b %Y 00:00:00 +0000')
         except ValueError:
-            pass
-    try:
-        dt = datetime(int(s), 1, 1)
-        return dt, dt.strftime('%a, %d %b %Y 00:00:00 +0000')
-    except ValueError:
-        pass
+            continue
+        return dt, dt.strftime('%a, %d %b %Y %H:%M:%S ') + FEED_TZ
     return None, None
 
 
@@ -1620,9 +1615,9 @@ def render_feed(articles_md, project_mds, lately_archive_md, playground_md, site
     # Sort newest first
     entries.sort(key=lambda e: e[0], reverse=True)
 
-    # Newest entry's date, not the wall clock, so a rebuild with unchanged content writes an identical feed.
+    # Newest entry's date and time, not the wall clock, so a rebuild with unchanged content writes an identical feed.
     newest = entries[0][0] if entries and entries[0][0] > datetime.min else datetime(1970, 1, 1)
-    last_build_rfc822 = newest.strftime('%a, %d %b %Y 00:00:00 +0000')
+    last_build_rfc822 = newest.strftime('%a, %d %b %Y %H:%M:%S ') + FEED_TZ
     feed_url = f'{site_url}/feed.xml'
     items_xml = '\n'.join(xml for _, xml in entries)
 

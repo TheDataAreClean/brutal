@@ -27,7 +27,7 @@ content/
   play/
     intro.md              ← play page opening tagline
     lately.md             ← current month's activity (kv-list)
-    lately-archive.md     ← past months, YYYY-MM-DD sections, RSS-only
+    lately-archive.md     ← past updates, one `## YYYY-MM-DD HH:MM` section per update, RSS-only
     playground.md         ← external project cards
     ideas.md              ← rolodex links
     interests.md          ← curiosity tags
@@ -118,7 +118,7 @@ Both are ordinary content files rendered by `render_doc_page()`: the `# ` line b
 | `/work/<slug>/` | Case study: problem as h1, meta, tags, sections, back link |
 | `/reference/` | Every content element and how to write it |
 | `/style/` | Design tokens and components, read from `style.css` and `build.py` |
-| `/feed.xml` | RSS 2.0 — articles, projects, lately archive, playground |
+| `/feed.xml` | RSS 2.0 — articles, projects, lately archive, playground. `pubDate` carries a time when the content date has one (`YYYY-MM-DD HH:MM`, written in IST, sent as `+0530`); date-only content (`Mon YYYY`, `YYYY`, `YYYY-MM-DD`) is published at 00:00 |
 
 ## Content formats
 
@@ -188,7 +188,7 @@ A value can also have text around its link (`[Dune](url) by Frank Herbert`): the
 
 Available keys: `read`, `listened`, `watched`, `cooked`, `explored`, `played`, `built`, `learned`, `ran`, `cycled`, `photographed`, `brewed`, `visited`, `wrote`.
 
-**Archive:** Past months go in `content/play/lately-archive.md` using `## YYYY-MM-DD` section headers. The pre-commit hook (`scripts/archive_lately.py`) logs changed items automatically on every commit.
+**Archive:** Past updates go in `content/play/lately-archive.md`, one `## YYYY-MM-DD HH:MM` section per update (Asia/Kolkata time; older sections are date-only). The pre-commit hook (`scripts/archive_lately.py`) logs changed items with the current time on every commit, skipping items already logged that day. The feed uses the section time as each item's publish time. In a cloud clone the hook isn't installed: `git add` the changed `lately.md`, then run the script by hand.
 
 ### Rolodex
 
@@ -396,7 +396,7 @@ Each `python3 build.py` run:
 8. Generates `dist/feed.xml`
 9. `smoke_check()` — verifies every expected `dist/` file (each page, `feed.xml`, favicon, every OG image) exists and is non-empty; exits 1 if anything's missing. Doesn't check output is *correct*, just that nothing was silently skipped or swallowed by an exception — see `check_content()` (missing images) and `_valid_projects()` (empty or duplicate slugs are skipped with a warning) for content-level validation instead.
 
-`.build-cache.json` is committed so CI and local builds agree on what's up to date. A rebuild with unchanged content rewrites nothing, including `feed.xml` (its `lastBuildDate` is the newest entry's date, not the wall clock).
+`.build-cache.json` is committed so CI and local builds agree on what's up to date. A rebuild with unchanged content rewrites nothing, including `feed.xml` (its `lastBuildDate` is the newest entry's date and time, not the wall clock).
 
 Flags: `--gen-monthly` regenerates all 12 seasonal home OG images (into `assets/monthly/`); `--optimize-images` converts PNG/JPG/GIF in `assets/` to WebP in-place (an animated GIF is converted only if the animated WebP is smaller — the project GIFs aren't, so they stay GIFs), applying EXIF rotation, leaving any file whose `.webp` name is already taken, and repointing references in `content/**/*.md` (skips `assets/og/`, `assets/monthly/`, fonts).
 

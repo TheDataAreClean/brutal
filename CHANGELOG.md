@@ -6,9 +6,20 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ## UNRELEASED
 
-- Lately: new listening, writing and brewing entries
+---
+
+## v4.8.0 — 2026-11-28
+
+- Playground: new blocks card (blocks.thedataareclean.com)
+- Playground thumbnails are now screenshots of the live sites. `scripts/screenshot_playground.py` retakes them, and a new `playground-screenshots` GitHub Action runs it on the 1st of each month and opens a PR. Sites whose RSS/Atom feed shows no new item in 30 days keep their current thumbnail
+- Feed: lately items carry a publish time, not just a date. The archive hook now writes `## YYYY-MM-DD HH:MM` sections (IST), the feed sends times as `+0530` and sorts by them, and content dates may use `YYYY-MM-DD HH:MM`. Existing entries stay date-only
+- Docs: APP.md covers the screenshot script and workflow, and the workflow list now matches the repo
+
+---
+
+## v4.7.0 — 2026-11-15
+
 - Rolodex shows 5 links from different categories per flip (was one per category), and no link repeats within 3 flips
-- Playground: new blocks card (blocks.thedataareclean.com); all cards use latest website screenshots, retaken on the 1st of each month by a GitHub Action (`scripts/screenshot_playground.py`) that opens a PR. Sites with no new RSS item in 30 days keep their thumbnail
 - Playground: [thirty six] truths links to thirtysixtruths.com with a new screenshot
 
 ---

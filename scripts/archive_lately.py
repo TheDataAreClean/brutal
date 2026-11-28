@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Pre-commit hook: log new/changed lately.md items to lately-archive.md with today's date."""
+"""Pre-commit hook: log new/changed lately.md items to lately-archive.md.
+
+Each run writes one section headed `## YYYY-MM-DD HH:MM` (Asia/Kolkata time), which the
+RSS feed uses as the items' publish time. Older sections have a date only.
+"""
 
 import subprocess
 import sys
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LATELY = ROOT / 'content/play/lately.md'
 ARCHIVE = ROOT / 'content/play/lately-archive.md'
-TODAY = date.today().isoformat()
+NOW = datetime.now(ZoneInfo('Asia/Kolkata'))
+TODAY = NOW.strftime('%Y-%m-%d')
+STAMP = NOW.strftime('%Y-%m-%d %H:%M')
 REL_LATELY = 'content/play/lately.md'
 
 
@@ -56,37 +63,30 @@ def main():
 
     archive_text = ARCHIVE.read_text() if ARCHIVE.exists() else ''
     new_lines = [f'- {k}: {v}' for k, v in changed.items()]
-    header = f'## {TODAY}'
 
+    # Skip items already logged today (any time), so re-runs don't duplicate them.
+    logged_today = set()
+    in_today = False
+    for line in archive_text.split('\n'):
+        if line.startswith('## '):
+            in_today = line[3:].strip().startswith(TODAY)
+        elif in_today and line.strip():
+            logged_today.add(line.strip())
+    new_lines = [l for l in new_lines if l not in logged_today]
+    if not new_lines:
+        return 0
+
+    header = f'## {STAMP}'
     if header in archive_text:
-        lines = archive_text.split('\n')
-        result = []
-        i = 0
-        while i < len(lines):
-            if lines[i].strip() == header:
-                # Collect the whole section
-                result.append(lines[i])
-                i += 1
-                existing = []
-                while i < len(lines) and not lines[i].startswith('## '):
-                    if lines[i].strip():
-                        existing.append(lines[i])
-                    i += 1
-                result.extend(existing)
-                # Skip items already logged today so re-runs don't duplicate
-                result.extend(l for l in new_lines if l not in existing)
-                result.append('')
-            else:
-                result.append(lines[i])
-                i += 1
-        archive_text = '\n'.join(result)
+        # Same minute: add to the existing section
+        archive_text = archive_text.replace(header + '\n', header + '\n' + '\n'.join(new_lines) + '\n', 1)
     else:
         new_section = header + '\n' + '\n'.join(new_lines) + '\n'
         archive_text = new_section + '\n' + archive_text if archive_text else new_section
 
     ARCHIVE.write_text(archive_text)
     subprocess.run(['git', '-C', str(ROOT), 'add', str(ARCHIVE)])
-    print(f'[archive_lately] logged {len(changed)} item(s) → lately-archive.md ({TODAY})')
+    print(f'[archive_lately] logged {len(new_lines)} item(s) → lately-archive.md ({STAMP})')
     return 0
 
 
