@@ -2,14 +2,14 @@
  "favicon": "f25acaf7598e46d72c8b1dd59999c8b38685c87c2af1d6f8505a1ae000b8f48b",
  "icon_font": "87196f9f97e6e7da41ac654813c61abb7dea8479f169fc582ce1774f11b139b8",
  "og": {
-  "assets/og/play.png": "da4ba9546d1ca2633d3d6b7178ff2334626d3b71b8e692fa637ec236666a0a63",
-  "assets/og/reference.png": "0c4633f491186cc1ba73e36d00794ed91b351de91f3675977a3b4dd310623b18",
-  "assets/og/style.png": "d17e414cf13ece63c751cbf8807c808b546a6d02129b29bac4c72a407aeb0442",
-  "assets/og/work.png": "26a61dccb6b0822aa16243cd16f9e015adde4b8e7507a89c1d4acde953b0a5cc",
-  "assets/og/work/data-for-india-product.png": "aab4f5f71ea7ace0a6b95bd51441a8af83388e951693dd341892cc1d3f401f6d",
-  "assets/og/work/data-for-india-viz.png": "f9da55f08dabbd7a661c6acc5bbb9132751a22efda7c2170487026399ee20b8d",
-  "assets/og/work/vizchitra-bengaluru.png": "b1f3b4ef5e3710594eca229025f2d23b08ec337c215e0bd57a608abdf0b5c3ee",
-  "assets/og/work/vizchitra-editorial.png": "4d5fc57c2b8dfa78ef9006dbd41f8a3208bb496340d96f0f8309af91ea78a145",
-  "assets/og/work/vyapaar-mne.png": "0915800555fca2b1d7281cdeefcca8ad45614772a63abb3de7e934f25d88430d"
+  "assets/og/play.png": "21d43fdb1b0e92df8bccf058d724af1c88bf0818a4e870bd8fa7c9770c1c5f13",
+  "assets/og/reference.png": "7cab2d6328c2fad5f802fd53fa6a894f3bb53ba54f4e957c028afa88e2a4d248",
+  "assets/og/style.png": "c078dc1cfa69e8b7039dbbb38f57c69a07b00053ae56e13be02e26604f520581",
+  "assets/og/work.png": "373dcb1c949d443c41329bd443cc4b958128cf26ddca0ac2d3f9935a71d6a535",
+  "assets/og/work/data-for-india-product.png": "32102a8f48d679420241e27ae1dbd4bc5fb9b7deaaa4c50a3086615867868f45",
+  "assets/og/work/data-for-india-viz.png": "4d5eefdc0263b4415b587549a27fa9c14dd36a6702a8de36b358fbf1ea438202",
+  "assets/og/work/vizchitra-bengaluru.png": "85c7dba046b00875a17ddcfd1ea49bfff6f851e329345c8eb12d211438a8e7b4",
+  "assets/og/work/vizchitra-editorial.png": "33c8fb4c378bafc73ea31b973e90be68592fb8584a9471d1b2325aa647ca4d1d",
+  "assets/og/work/vyapaar-mne.png": "b2edb50272d784f6a5564767182eacd93fa381a215270e0f20ff0dc02e67ae5a"
  }
 }
