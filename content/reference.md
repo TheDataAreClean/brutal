@@ -143,6 +143,20 @@ Published writing lives in `content/work/articles.md`, newest first. The first s
 - url: https://example.com/
 ```
 
+## blog
+
+The blog card on the work page is `content/work/blog.md`: a `#` heading, then the blog's details. Each `category` line is a name and a description split by `|`, and they show as a row under the description. Without a url the section is skipped.
+
+```
+# **sample** heading
+
+- name: A Sample Blog
+- description: a one-line description of the blog.
+- url: https://example.com/
+- category: first | what goes in the first category
+- category: second | what goes in the second category
+```
+
 ## playground
 
 Each playground card is one line in `content/play/playground.md`: a link, an image from `assets/playground/`, a one-line description, and an optional year, split by `|`.

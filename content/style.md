@@ -100,6 +100,7 @@ Everything you can click is a bordered box. On hover it fills with the accent, i
 - name: accent words in headings and taglines
 - project: a project card, linking to its case study
 - article: a published piece, linking out
+- blog: the work page's blog card, linking out, with its categories in a row underneath
 - lately-item: one thing from the lately list
 - rolodex-item: one random link from a category
 - playground-card: an outside project, with a preview

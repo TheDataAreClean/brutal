@@ -16,6 +16,17 @@ Generic sample content for the component demos on the style page. Each part is w
 - tags: data viz, essay
 - url: https://example.com/
 
+<!-- blog -->
+# **sample** heading
+
+- name: A Sample Blog
+- description: a one-line description of the blog.
+- url: https://example.com/
+- category: first | what goes in the first category
+- category: second | what goes in the second category
+- category: third | what goes in the third category
+- category: fourth | what goes in the fourth category
+
 <!-- lately -->
 - read: [A Book About Maps](https://example.com/)
 
