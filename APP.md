@@ -19,6 +19,7 @@ content/
     intro.md          ← work page opening tagline
     about.md          ← "What is a …" two-column section
     toolkit.md        ← skills tag cloud
+    blog.md           ← blog feature card (heading, name, description, url, categories)
     projects.md       ← section heading for the projects grid
     project-order.md  ← display order (one slug per line)
     articles.md       ← published writings
@@ -66,6 +67,7 @@ dist/            ← generated output, git-tracked, committed with source
 | `render_hero(md)` | hero.md | hero header |
 | `render_about(md)` | about.md | two-column section |
 | `render_toolkit(md)` | toolkit.md | tag cloud |
+| `render_blog(md)` | blog.md | linked card with category row, between toolkit and projects |
 | `render_projects(heading_md, mds, labels)` | projects.md + projects/*.md | 3-col grid of cards |
 | `render_articles(md, labels)` | articles.md | 3-col grid + show-more |
 | `render_lately(md, labels)` | lately.md | activity list |
@@ -113,7 +115,7 @@ Both are ordinary content files rendered by `render_doc_page()`: the `# ` line b
 | Path | Description |
 |---|---|
 | `/` | Full-viewport hero |
-| `/work` | About, toolkit, project cards (3-col), articles (3-col, show-more) |
+| `/work` | About, toolkit, blog card, project cards (3-col), articles (3-col, show-more) |
 | `/play` | Lately, playground (2-col), rolodex (5 links, different categories), interests |
 | `/work/<slug>/` | Case study: problem as h1, meta, tags, sections, back link |
 | `/reference/` | Every content element and how to write it |
@@ -152,6 +154,10 @@ Files live at `content/work/projects/<filename>.md`. Display order is controlled
 ```
 
 Section headings are displayed as written. Sections with no content are silently skipped. Supported inline: `**bold**`, `*italic*`, `[text](url)`, `![caption](src)`. Two consecutive image lines render side-by-side. Numbered lists (`1. item`) and `### sub-headings` are supported within sections.
+
+### Blog
+
+In `content/work/blog.md`: a `# ` heading, then `- name`, `- description`, `- url`, and one `- category: name | description` line per category. The whole card links out. No url, no section.
 
 ### Articles
 
@@ -367,7 +373,7 @@ Material Symbols `opsz` in `font-variation-settings` must match the rendered `fo
 
 ### Hover pattern
 
-All bordered interactive elements (`.bar-box`, `.project`, `.article`, `.lately-item`, `.rolodex-item`, `.playground-card`, `.nav-link-box`, `.season-option`, `.style-season`, footer buttons) use: `background: var(--accent)`, `color: var(--on-accent)`, `border-color: var(--accent)`. Always inside `@media (hover: hover)`. On touch screens the same fill shows on `:active`.
+All bordered interactive elements (`.bar-box`, `.project`, `.article`, `.blog-card`, `.lately-item`, `.rolodex-item`, `.playground-card`, `.nav-link-box`, `.season-option`, `.style-season`, footer buttons) use: `background: var(--accent)`, `color: var(--on-accent)`, `border-color: var(--accent)`. Always inside `@media (hover: hover)`. On touch screens the same fill shows on `:active`.
 
 Intentional exceptions: the season picker square (`.nav-logo-season`) swaps to `--white` on hover, since it sits on an accent fill; `.season-option` shows its fill for the active season as well as on hover; the footer's first row is static info (live values in accent, no hover).
 

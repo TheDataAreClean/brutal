@@ -6,6 +6,8 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ## UNRELEASED
 
+- Work: new blog section ("thinking out loud") between toolkit and projects, linking to Outside the Boxplot (otb.thedataareclean.com) with its four categories. Content in `content/work/blog.md`; `.blog-card` added to the style and reference pages
+
 ---
 
 ## v4.8.0 — 2026-11-28

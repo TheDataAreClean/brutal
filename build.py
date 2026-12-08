@@ -926,14 +926,61 @@ def render_page_intro(text):
     )
 
 
-def render_work_body(intro_md, about_md, toolkit_md, projects_heading_md, project_mds, articles_md, labels):
-    """Work page body: intro + about + toolkit + projects + articles."""
+def render_blog(md):
+    """Blog feature section from blog.md: a heading plus one linked card (name, description, categories)."""
+    title = ''
+    kv_lines = []
+    for line in md.strip().split('\n'):
+        if line.strip().startswith('# '):
+            title = line.strip()[2:]
+        else:
+            kv_lines.append(line)
+    items = parse_kv_list('\n'.join(kv_lines))
+    f = dict(items)
+    if not f.get('url'):
+        return ''
+    cats = []
+    for k, v in items:
+        if k == 'category':
+            name, _, desc = v.partition('|')
+            cats.append((name.strip(), desc.strip()))
+    title = apply_highlight(title)
+    url = escape(f['url'])
+    domain = escape(f['url'].split('://', 1)[-1].rstrip('/'))
+    arrow = '<span class="blog-arrow"><span class="material-symbols-sharp">arrow_outward</span></span>'
+    cat_rows = ''.join(
+        f'\n          <li class="blog-cat"><span class="blog-cat-name">{escape(n)}</span>'
+        f'<span class="blog-cat-desc">{escape(d)}</span></li>'
+        for n, d in cats
+    )
+    cats_html = f'\n        <ul class="blog-cats">{cat_rows}\n        </ul>' if cats else ''
+    card = (
+        f'      <a class="blog-card" href="{url}" target="_blank" rel="noopener">\n'
+        f'        <span class="blog-name">{escape(f.get("name", ""))}</span>\n'
+        f'        <span class="blog-meta"><span class="blog-domain">{domain}</span></span>\n'
+        f'        <span class="blog-desc">{escape(f.get("description", ""))}</span>{cats_html}\n'
+        f'        {arrow}\n'
+        '      </a>'
+    )
+    return (
+        '  <!-- BLOG -->\n'
+        f'  <section class="blog">\n'
+        f'    <h2 class="section-title">{title}</h2>\n'
+        f'{card}\n'
+        '  </section>'
+    )
+
+
+def render_work_body(intro_md, about_md, toolkit_md, projects_heading_md, project_mds, articles_md, labels, blog_md=''):
+    """Work page body: intro + about + toolkit + blog + projects + articles."""
     intro_html = render_page_intro(intro_md.strip())
     about_html = render_about(about_md)
     toolkit_html = render_toolkit(toolkit_md)
     projects_html = render_projects(projects_heading_md, project_mds, labels)
     articles_html = render_articles(articles_md, labels)
-    return intro_html + '\n\n' + about_html + '\n\n' + toolkit_html + '\n\n' + projects_html + '\n\n' + articles_html
+    blog_html = render_blog(blog_md)
+    parts = [intro_html, about_html, toolkit_html, blog_html, projects_html, articles_html]
+    return '\n\n'.join(p for p in parts if p)
 
 
 def render_interests(md):
@@ -1242,7 +1289,7 @@ def _token_items(items):
     return [(k.strip(), v.strip()) for k, _, v in (i.partition(':') for i in items)]
 
 
-_SAMPLE_RE = re.compile(r'(?m)^<!--\s*(project|article|lately|rolodex|playground|tags|tagline|footer)\s*-->\s*$')
+_SAMPLE_RE = re.compile(r'(?m)^<!--\s*(project|article|blog|lately|rolodex|playground|tags|tagline|footer)\s*-->\s*$')
 
 
 def parse_samples(md):
@@ -1254,6 +1301,7 @@ def parse_samples(md):
     return {
         'projects': [_project_fields(get('project'))] if get('project').strip() else [],
         'articles': parse_articles(get('article'))[1],
+        'blog': get('blog'),
         'lately': parse_lately(get('lately'))[1],
         'rolodex': parse_rolodex(get('rolodex'))[1],
         'playground': parse_playground(get('playground'))[1],
@@ -1388,6 +1436,7 @@ def style_blocks(css, template, labels, demo):
         lately = next((h for k, v in demo['lately'] for h in [_lately_item(k, v, labels)] if h), '')
         rolodex = demo['rolodex'][0] if demo['rolodex'] else None
         playground = demo['playground'][0] if demo['playground'] else None
+        blog_specimen = re.sub(r'(?s).*<a class="blog-card"', '<a class="blog-card"', render_blog(demo['blog']) or '').replace('\n  </section>', '')
         project_tags = ''.join(f'<span class="tag">{escape(t.strip())}</span>'
                                for t in (project['tags'] if project else '').split(',') if t.strip())
         # The footer's live ids and values are filled by script.js on the real footer; the demo shows fixed ones
@@ -1409,6 +1458,7 @@ def style_blocks(css, template, labels, demo):
             'name': f'<p class="tagline">{apply_name(demo["intro"])}</p>',
             'project': f'<div class="projects">\n{_project_card(project, project["url"] or "#")}\n</div>' if project else '',
             'article': f'<div class="articles">\n{_article_card(article)}\n</div>' if article else '',
+            'blog': f'<div class="blog">\n{blog_specimen}\n</div>' if blog_specimen else '',
             'lately-item': f'<div class="lately-list">\n{lately}\n</div>' if lately else '',
             'rolodex-item': f'<div class="rolodex">\n{_rolodex_item(rolodex)}\n</div>' if rolodex else '',
             'playground-card': f'<div class="playground-grid">\n{_playground_card(playground, "assets/samples/")}\n</div>' if playground else '',
@@ -1871,6 +1921,7 @@ def build():
     toolkit_md          = read(CONTENT / 'work' / 'toolkit.md')
     projects_heading_md = read(CONTENT / 'work' / 'projects.md')
     articles_md         = read(CONTENT / 'work' / 'articles.md')
+    blog_md             = read(CONTENT / 'work' / 'blog.md')
 
     play_intro_md       = read(CONTENT / 'play' / 'intro.md')
     lately_md           = read(CONTENT / 'play' / 'lately.md')
@@ -1920,7 +1971,7 @@ def build():
     project_mds = [md for md, _ in project_fields_all]
     project_fields = [f for _, f in project_fields_all]
 
-    work_body = render_work_body(work_intro_md, about_md, toolkit_md, projects_heading_md, project_mds, articles_md, labels)
+    work_body = render_work_body(work_intro_md, about_md, toolkit_md, projects_heading_md, project_mds, articles_md, labels, blog_md)
 
     # Reference and style pages: the style page's specimens are drawn from content/samples.md
     reference_body = render_doc_page(reference_md)
