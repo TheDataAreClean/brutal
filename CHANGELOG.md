@@ -6,6 +6,7 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ## UNRELEASED
 
+- Chore: pull requests are built by `.github/workflows/check.yml` (the same build and smoke check as the deploy); Dependabot opens one pip PR and one grouped Actions PR a month; Pillow is pinned to 13.0.0 (it was `>=10.0.0`, so every build took the newest); Python 3.12 is read from `.python-version` by every workflow; `.editorconfig` records the indent per file type
 ---
 
 ## v4.8.0 — 2026-11-28

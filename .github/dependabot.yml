@@ -1,0 +1,19 @@
+# Site standard R1: one PR a month for Python packages and one grouped PR for
+# GitHub Actions. A Pillow bump can change how the OG images draw: look at
+# assets/og/ after building before merging one.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      pip:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

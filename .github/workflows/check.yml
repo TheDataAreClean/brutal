@@ -1,0 +1,22 @@
+name: Check
+
+# Site standard Q1: every pull request runs the build the deploy runs
+# (build.py ends with its own smoke check), without deploying.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: '.python-version'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - run: python3 build.py

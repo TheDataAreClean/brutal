@@ -410,12 +410,15 @@ The footer shows live Bengaluru data via [Open-Meteo](https://open-meteo.com/) (
 
 ## Deploy
 
-Three GitHub Actions workflows:
+Four GitHub Actions workflows:
 
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `pages.yml` | push to `main`, and the 1st of every month | Runs `build.py`, deploys `dist/` to GitHub Pages (the monthly run refreshes the seasonal OG image and footer) |
+| `check.yml` | every pull request | Runs `build.py` (with its smoke check) the way the deploy does; deploys nothing |
 | `lately-reminder.yml` | every Sunday 9am IST | Opens a GitHub issue to update `lately.md` (skips if one is already open) |
 | `playground-screenshots.yml` | 1st of every month, or manual | Runs `scripts/screenshot_playground.py`, rebuilds, and opens a PR (`bot/playground-screenshots`) with refreshed playground thumbnails. The repo needs Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" |
+
+Dependabot (`.github/dependabot.yml`) opens one pip PR and one grouped Actions PR a month. Python's version is in `.python-version`, which every workflow reads.
 
 Custom domain via `CNAME`. `dist/` is git-tracked and committed alongside source.
