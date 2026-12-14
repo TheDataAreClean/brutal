@@ -26,7 +26,8 @@ cd dist && python3 -m http.server 9001
 | [README.md](README.md) | This file: what it is and how to start |
 | [APP.md](APP.md) | Architecture, design system, content formats, deploy |
 | [COMMANDS.md](COMMANDS.md) | Copy-paste commands for every common task |
-| [CLAUDE.md](CLAUDE.md) | Rules and constraints for AI-assisted editing |
+| [AGENTS.md](AGENTS.md) | Rules, traps and checklists for AI agents and contributors |
+| [CLAUDE.md](CLAUDE.md) | Imports AGENTS.md; Claude-specific notes |
 | [.claude/skills/release/SKILL.md](.claude/skills/release/SKILL.md) | Pre-push checklist and release steps |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [FUTURE.md](FUTURE.md) | Backlog and ideas |
