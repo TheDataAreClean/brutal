@@ -6,10 +6,11 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ## UNRELEASED
 
+- Docs: the docs follow the site standard's shape (CLAUDE.md gains Quick facts, Before you push, Standard and Releases; README, COMMANDS and FUTURE headings match the other sites); the release steps move to `.claude/skills/release/SKILL.md`; every tag now gets a GitHub release; release headings read `## date (vX.Y.Z)`; `scripts/release-notes.sh` prints a version's block as release notes
 - Chore: pull requests are built by `.github/workflows/check.yml` (the same build and smoke check as the deploy); Dependabot opens one pip PR and one grouped Actions PR a month; Pillow is pinned to 13.0.0 (it was `>=10.0.0`, so every build took the newest); Python 3.12 is read from `.python-version` by every workflow; `.editorconfig` records the indent per file type
 ---
 
-## v4.8.0 — 2026-11-28
+## 2026-11-28 (v4.8.0)
 
 - Playground: new blocks card (blocks.thedataareclean.com)
 - Playground thumbnails are now screenshots of the live sites. `scripts/screenshot_playground.py` retakes them, and a new `playground-screenshots` GitHub Action runs it on the 1st of each month and opens a PR. Sites whose RSS/Atom feed shows no new item in 30 days keep their current thumbnail
@@ -18,20 +19,20 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ---
 
-## v4.7.0 — 2026-11-15
+## 2026-11-15 (v4.7.0)
 
 - Rolodex shows 5 links from different categories per flip (was one per category), and no link repeats within 3 flips
 - Playground: [thirty six] truths links to thirtysixtruths.com with a new screenshot
 
 ---
 
-## v4.6.1 — 2026-11-12
+## 2026-11-12 (v4.6.1)
 
 - Keyboard focus outlines follow the season accent everywhere (was the browser default), with a new `--focus-w` token. Where the accent would sit on the dropdown or the logo's accent fill, focus uses black/white instead
 
 ---
 
-## v4.6.0 — 2026-11-12
+## 2026-11-12 (v4.6.0)
 
 - New `/reference` page (not linked from the site): every content element the site renders and how to write it, with generic examples
 - New `/style` page (not linked from the site): fonts, type scale, colours, seasons, spacing, icons and live components, read from `style.css` and `build.py` at build time
@@ -43,32 +44,32 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ---
 
-## v4.5.0 — 2026-11-10
+## 2026-11-10 (v4.5.0)
 
 - Rolodex: new sports (`sports_soccer` icon, 5 links) and news & information (`newspaper` icon, 8 links) categories; more comics, science and data & visualisation links; categories and links sorted alphabetically
 - Fix: icon font URL carries a content hash (`?v=`), so browsers and CDNs can't keep serving an older icon subset after icons are added
 
 ---
 
-## v4.4.2 — 2026-11-10
+## 2026-11-10 (v4.4.2)
 
 - Landing text on home, work, play and project pages sits closer to the box bottom: bottom spacing now matches the side spacing (`--padding`); unused `--space-xl` token removed
 
 ---
 
-## v4.4.1 — 2026-11-10
+## 2026-11-10 (v4.4.1)
 
 - Fix: landing text on home, work, play and project pages could sit below the visible box in some iOS in-app browsers (e.g. Lens); hero heights now fill the content box instead of using `100vh`
 
 ---
 
-## v4.4.0 — 2026-11-09
+## 2026-11-09 (v4.4.0)
 
 - Rolodex: links grouped by theme (`<!-- category | icon -->` comments in `ideas.md`), each card shows its category icon; 20+ new links including a friends section
 
 ---
 
-## v4.3.0 — 2026-10-29
+## 2026-10-29 (v4.3.0)
 
 - Content: new work-page about copy and toolkit; VizChitra project dates (editorial 2024–2026, Bengaluru 2025–2026); play "lately" filled (archived in `lately-archive.md`); new meta titles/descriptions and OG images, work heading on two lines
 
@@ -100,13 +101,13 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ---
 
-## v4.2.2 — 2026-09-28
+## 2026-09-28 (v4.2.2)
 
 - Markdown links whose URL contains balanced parentheses (e.g. Wikipedia's `Foo_(bar)`) no longer get truncated at the first `)` — all link parsing now shares one `_LINK_RE` pattern
 
 ---
 
-## v4.2.1 — 2026-09-28
+## 2026-09-28 (v4.2.1)
 
 - `requirements.txt` comment corrected — Pillow is required for every build (favicon + OG images), not just `--gen-monthly`
 - Pre-commit hook runs `archive_lately.py` with the project `.venv` Python when present
@@ -116,7 +117,7 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ---
 
-## v4.2.0 — 2026-08-01
+## 2026-08-01 (v4.2.0)
 
 Per-page OG images, reshaped meta.md, build smoke check.
 
@@ -128,13 +129,13 @@ Per-page OG images, reshaped meta.md, build smoke check.
 
 ---
 
-## v4.1.1 — 2026-05-10
+## 2026-05-10 (v4.1.1)
 
 - `check_content` now detects duplicate project slugs at build time
 
 ---
 
-## v4.1.0 — 2026-04-26
+## 2026-04-26 (v4.1.0)
 
 Five case study pages, RSS feed, project ordering, lately archive automation, docs overhaul.
 
@@ -149,7 +150,7 @@ Five case study pages, RSS feed, project ordering, lately archive automation, do
 
 ---
 
-## v4.0.0 — 2026-04-07
+## 2026-04-07 (v4.0.0)
 
 Problem-focused projects, case study pages, design system overhaul.
 
@@ -162,7 +163,7 @@ Problem-focused projects, case study pages, design system overhaul.
 
 ---
 
-## v3.0.0 — 2026-04-05
+## 2026-04-05 (v3.0.0)
 
 Playground section, unified hover system, favicon redesign.
 
@@ -173,7 +174,7 @@ Playground section, unified hover system, favicon redesign.
 
 ---
 
-## v2.8.0 — 2026-03-17
+## 2026-03-17 (v2.8.0)
 
 Gallery page, project pages, design system, labels, and docs.
 
@@ -202,7 +203,7 @@ Gallery page, project pages, design system, labels, and docs.
 
 ---
 
-## v2.5.0 — 2026-02-16
+## 2026-02-16 (v2.5.0)
 
 Articles section added to `/work` with show-more (batches of 6).
 
@@ -243,7 +244,7 @@ Articles section added to `/work` with show-more (batches of 6).
 
 ---
 
-## v2.0.0 — 2026-02-14
+## 2026-02-14 (v2.0.0)
 
 Multi-page portfolio with `/work` and `/play`. GitHub Actions deploy.
 
@@ -286,12 +287,12 @@ Multi-page portfolio with `/work` and `/play`. GitHub Actions deploy.
 
 ---
 
-## v1.0.0 — 2026-02-12
+## 2026-02-12 (v1.0.0)
 
 Initial brutalist personal website.
 
 ---
 
-## v0.1.0 — 2026-02-12
+## 2026-02-12 (v0.1.0)
 
 Initial commit.

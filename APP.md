@@ -1,4 +1,4 @@
-# APP — brutal
+# APP.md — brutal
 
 Technical reference for the portfolio build system. See [README.md](README.md) for quickstart.
 

@@ -1,14 +1,30 @@
-# Portfolio — CLAUDE.md
+# CLAUDE.md — brutal
 
-Rules, constraints, and things easy to get wrong. For architecture, content formats, and design token reference — see [APP.md](APP.md).
+Operating manual for Claude. Architecture, content formats and design tokens: [APP.md](APP.md). Commands: [COMMANDS.md](COMMANDS.md). Releases and the full checklist: [the release skill](.claude/skills/release/SKILL.md).
+
+---
+
+## Quick facts
+
+- **Stack:** Python `build.py` + Pillow (pinned in `requirements.txt`), markdown in `content/`, no framework; Python 3.12 from `.python-version`
+- **Live:** https://thedataareclean.com on GitHub Pages; `pages.yml` builds and deploys on push to `main` and monthly
+- **Build:** `python3 build.py` (ends with a smoke check); no dev server, preview with `cd dist && python3 -m http.server 9001`
+- **Committed output:** `dist/` is git-tracked; commit source and `dist/` together
+- **Automation:** weekly "update lately" issue, monthly playground screenshot PR, a pre-commit hook that archives `lately.md` changes
+
+---
+
+## Before you push
+
+- `python3 build.py` passes and `git status` shows only the changes you meant (the pull request check runs the same build)
+- Browser console clean on the home page, work and play; the rest of the checklist is in [the release skill](.claude/skills/release/SKILL.md)
+
+
+---
 
 ## Build
 
-```bash
-python3 build.py
-```
-
-No dev server. Edits only take effect after a build. `dist/` is git-tracked — commit both source and `dist/` together.
+Edits only take effect after `python3 build.py`; commit source and `dist/` together.
 
 ## Content-first principle
 
@@ -42,16 +58,21 @@ See [APP.md](APP.md) for the full render function table, template placeholder re
 - Hover styles must be inside `@media (hover: hover)`.
 - The `skip-to-content` link in `template.html` must remain the first focusable element.
 
-## Release workflow
+## Standard
 
-1. **Rebuild** — `python3 build.py`
-2. **Commit** — stage source and `dist/` together
-3. **Push** — `git push origin main`
-4. **Tag** — `git tag -a vX.Y.Z -m "description"` && `git push origin vX.Y.Z`
-5. **GitHub release** — minor and major only; patches don't need one
-6. **CHANGELOG** — move UNRELEASED entries to the new version
+This site follows the shared site standard (the `site-standard` skill: rule ids D, T, C, U, P, A, S, Q, R, V, B). Opt-outs:
 
-Versioning: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix.
+- None yet.
+
+---
+
+## Releases
+
+Semver: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix. Every version gets an annotated tag and a GitHub release whose notes are its CHANGELOG block; content-only commits (lately updates, project edits) get no version. Steps: [the release skill](.claude/skills/release/SKILL.md).
+
+**Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Refactor` `Docs` `Chore`.
+
+---
 
 ## Do not
 
@@ -62,7 +83,6 @@ Versioning: **major** = redesign · **minor** = new feature/section/page · **pa
 - **No bare interactive elements** — every button and icon link needs `aria-label` or visible text.
 - **No hover styles outside `@media (hover: hover)`**.
 - **No committing without rebuilding** — `dist/` must reflect the current source.
-- **No pushing without tagging** — tag every meaningful commit after pushing.
 - **No hardcoded letter-spacing** — use `var(--ls-ui)` (1px) or `var(--ls-label)` (0.5px).
 - **No hardcoded tag padding or gap** — use `var(--tag-pad)` and `var(--tag-gap)`.
 - **No unoptimised images** — all raster images in `assets/` must be WebP. Run `python3 build.py --optimize-images` after adding any PNG/JPG. Exceptions: `favicon.png`, `og-image.png`, `assets/monthly/`, `assets/og/`.

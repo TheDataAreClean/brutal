@@ -1,6 +1,6 @@
-# Commands
+# COMMANDS.md — brutal
 
-Quick reference for common tasks. Current version: see `git tag`.
+All runnable commands, copy-paste ready. Current version: see `git tag`.
 
 ---
 
@@ -56,18 +56,12 @@ git push origin main
 
 ## Releases
 
+The version and changelog ship inside the change's own PR; the tag comes after it merges. Full steps: [the release skill](.claude/skills/release/SKILL.md).
+
 ```bash
-# Patch (content update, bug fix)
-git tag -a v4.0.1 -m "short description"
-git push origin v4.0.1
-
-# Minor (new feature or section)
-git tag -a v4.1.0 -m "short description"
-git push origin v4.1.0
-
-# Major (redesign)
-git tag -a v5.0.0 -m "short description"
-git push origin v5.0.0
+git checkout main && git pull
+git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z" && git push origin vX.Y.Z
+gh release create vX.Y.Z --title vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z) --latest
 
 # List all tags
 git tag | sort -V
@@ -76,9 +70,7 @@ git tag | sort -V
 git log $(git describe --tags --abbrev=0)..HEAD --oneline
 ```
 
-Versioning: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix.
-
-GitHub releases: only for minor and major. Patches don't need one.
+Versioning: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix. Every tag gets a GitHub release; its notes are its CHANGELOG block (`scripts/release-notes.sh X.Y.Z` prints it).
 
 ---
 
