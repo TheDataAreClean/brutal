@@ -16,12 +16,30 @@
   <meta name="twitter:description" content="the design tokens and components this site is built from.">
   <meta name="twitter:image" content="https://thedataareclean.com/assets/og/style.png">
   <script>try{var t=sessionStorage.getItem('theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" as="style">
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/SchibstedGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="application/rss+xml" title="arpit&#x27;s universe" href="../feed.xml">
   <style>
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(../assets/fonts/SchibstedGrotesk-400.woff2) format('woff2');
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url(../assets/fonts/SchibstedGrotesk-500.woff2) format('woff2');
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(../assets/fonts/SchibstedGrotesk-700.woff2) format('woff2');
+    }
     @font-face {
       font-family: 'Material Symbols Sharp';
       font-style: normal;
@@ -1352,8 +1370,8 @@
     <p>One typeface for everything, loaded from Google Fonts in three weights. Code uses the system monospace.</p>
     <div class="style-tokens">
       <div class="style-token">
-        <div class="style-token-meta"><code class="style-token-name">--font-sans</code><span class="style-token-value">&#x27;Schibsted Grotesk&#x27;, sans-serif</span><span class="style-token-value">400 · 500 · 700</span><span class="style-token-note">text, headings and interface. 400 by default, 500 for headings, 700 for names and labels.</span></div>
-        <div class="style-token-preview"><p class="style-font-sample" style="font-family:var(--font-sans);font-weight:400">the quick brown fox jumps over the lazy dog, 0123456789</p><p class="style-font-sample" style="font-family:var(--font-sans);font-weight:500">the quick brown fox jumps over the lazy dog, 0123456789</p><p class="style-font-sample" style="font-family:var(--font-sans);font-weight:700">the quick brown fox jumps over the lazy dog, 0123456789</p></div>
+        <div class="style-token-meta"><code class="style-token-name">--font-sans</code><span class="style-token-value">&#x27;Schibsted Grotesk&#x27;, sans-serif</span><span class="style-token-note">text, headings and interface. 400 by default, 500 for headings, 700 for names and labels.</span></div>
+        <div class="style-token-preview"><p class="style-font-sample" style="font-family:var(--font-sans);font-weight:400">the quick brown fox jumps over the lazy dog, 0123456789</p></div>
       </div>
       <div class="style-token">
         <div class="style-token-meta"><code class="style-token-name">--font-mono</code><span class="style-token-value">ui-monospace, SFMono-Regular, Menlo, Consolas, monospace</span><span class="style-token-note">code on the reference page.</span></div>

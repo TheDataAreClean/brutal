@@ -1,4 +1,28 @@
     @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(assets/fonts/SchibstedGrotesk-400.woff2) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url(assets/fonts/SchibstedGrotesk-500.woff2) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(assets/fonts/SchibstedGrotesk-700.woff2) format('woff2');
+    }
+
+    @font-face {
       font-family: 'Material Symbols Sharp';
       font-style: normal;
       font-weight: 100 700;
@@ -26,7 +50,7 @@
     /*
      * FONTS
      *
-     *   --font-sans : Schibsted Grotesk — everything (weights 400 / 500 / 700, loaded in template.html)
+     *   --font-sans : Schibsted Grotesk — everything (weights 400 / 500 / 700, self-hosted woff2, latin subset, from @fontsource/schibsted-grotesk)
      *   --font-mono : system monospace  — code on the reference page
      *
      * TYPE SCALE (minor-third ~1.2x)
