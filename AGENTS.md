@@ -17,6 +17,7 @@ Operating manual for AI agents and contributors (Claude Code reads it through CL
 ## Before you push
 
 - `python3 build.py` passes and `git status` shows only the changes you meant (the pull request check runs the same build)
+- `python3 scripts/check_a11y.py` finds no violations after a layout or template change (CI can't run it)
 - Browser console clean on the home page, work and play; the rest of the checklist is in [the release skill](.claude/skills/release/SKILL.md)
 
 

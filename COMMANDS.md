@@ -32,6 +32,10 @@ python3 build.py --gen-monthly
 
 # Convert all PNG/JPG in assets/ to WebP and delete originals
 python3 build.py --optimize-images
+
+# Accessibility scan: axe on six built pages at 1440 and 390 (build first; serves dist/ itself)
+pip install playwright axe-playwright-python && playwright install chromium   # once; or set CHROMIUM_PATH
+python3 scripts/check_a11y.py
 ```
 
 ---
