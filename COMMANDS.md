@@ -74,7 +74,7 @@ git tag | sort -V
 git log $(git describe --tags --abbrev=0)..HEAD --oneline
 ```
 
-Versioning: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix. Every tag gets a GitHub release; its notes are its CHANGELOG block (`scripts/release-notes.sh X.Y.Z` prints it).
+Versioning: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix. Every version gets a tag; only a major (`vX.0.0`) gets a GitHub release, with its CHANGELOG block as notes (`scripts/release-notes.sh X.0.0` prints it).
 
 ---
 

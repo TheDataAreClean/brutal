@@ -69,7 +69,7 @@ This site follows the shared site standard (the `site-standard` skill: rule ids 
 
 ## Releases
 
-Semver: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix. Every version gets an annotated tag and a GitHub release whose notes are its CHANGELOG block; content-only commits (lately updates, project edits) get no version. Steps: [the release skill](.claude/skills/release/SKILL.md).
+Semver: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix. Every version gets an annotated tag; only a **major** version (`vX.0.0`) also gets a GitHub release, whose notes are its CHANGELOG block; minor and patch versions are tags only; content-only commits (lately updates, project edits) get no version. Steps: [the release skill](.claude/skills/release/SKILL.md).
 
 **Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Refactor` `Docs` `Chore`.
 
