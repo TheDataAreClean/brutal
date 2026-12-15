@@ -73,6 +73,8 @@ Semver: **major** = redesign · **minor** = new feature/section/page · **patch*
 
 **Commit convention:** `{Type}: {description}` — `Add` `Fix` `Update` `Refactor` `Docs` `Chore`.
 
+**Branches and PRs (V6):** a branch is `type/area-what`, lowercase with hyphens (`feat/series-picker`, `fix/menu-overlap`, `chore/standard-rollout`), with `type` one of `feat` `fix` `docs` `chore` `perf` `a11y` `refactor` `release`. One PR, one purpose; the PR title is `Type: what changed`. Delete the branch after merge.
+
 ---
 
 ## Do not
