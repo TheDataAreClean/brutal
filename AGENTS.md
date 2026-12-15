@@ -61,7 +61,7 @@ See [APP.md](APP.md) for the full render function table, template placeholder re
 
 ## Standard
 
-This site follows the shared site standard (the `site-standard` skill: rule ids D, T, C, U, P, A, S, Q, R, V, B). Opt-outs:
+This site follows the shared site standard (the `site-standard` skill: rule ids D, T, C, U, P, A, S, Q, R, V, B, Y). Opt-outs:
 
 - None yet.
 
