@@ -35,7 +35,6 @@ The sandbox can't push tags, so Claude gives cube these commands with the merge 
 ```sh
 git checkout main && git pull
 git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z" && git push origin vX.Y.Z
-# majors only:
 # majors only (vX.0.0):
 gh release create vX.0.0 --title vX.0.0 --notes-file <(scripts/release-notes.sh X.0.0) --latest
 # fix an existing release's notes:
