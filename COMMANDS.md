@@ -65,7 +65,8 @@ The version and changelog ship inside the change's own PR; the tag comes after i
 ```bash
 git checkout main && git pull
 git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z" && git push origin vX.Y.Z
-gh release create vX.Y.Z --title vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z) --latest
+# majors only (vX.0.0):
+gh release create vX.0.0 --title vX.0.0 --notes-file <(scripts/release-notes.sh X.0.0) --latest
 
 # List all tags
 git tag | sort -V
