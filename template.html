@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {{meta}}
   <script>try{var t=sessionStorage.getItem('theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" as="style">
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="{{nav_root}}assets/fonts/SchibstedGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="application/rss+xml" title="{{feed_title}}" href="{{nav_root}}feed.xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -16,7 +13,7 @@
 
   <a class="skip-to-content" href="#main-content">{{label_skip}}</a>
 
-  <div class="top-bar">
+  <header class="top-bar">
     <div class="nav-logo-wrap">
       <a class="nav-logo-home" href="{{nav_root}}" aria-label="{{label_home}}"></a>
       <button type="button" class="nav-logo-season" onclick="toggleSeasons(event)" aria-label="{{label_accent}}" aria-haspopup="true" aria-expanded="false" aria-controls="season-dropdown"></button>
@@ -37,7 +34,7 @@
       <span class="material-symbols-sharp icon-moon">dark_mode</span>
       <span class="material-symbols-sharp icon-sun">light_mode</span>
     </button>
-  </div>
+  </header>
 
   <nav>
     <a class="nav-link-box {{nav_work_active}}" {{nav_work_current}} href="{{nav_root}}work/">{{label_work}}</a>
@@ -45,14 +42,14 @@
     <a class="nav-link-box {{nav_play_active}}" {{nav_play_current}} href="{{nav_root}}play/">{{label_play}}</a>
   </nav>
 
-  <div class="content-box" id="main-content">
+  <main class="content-box" id="main-content">
 {{body}}
 
     <!-- FOOTER -->
     <footer>
 {{footer}}
     </footer>
-  </div>
+  </main>
 
   <script type="application/json" id="site-data">{{site_data_json}}</script>
   <script src="script.js"></script>

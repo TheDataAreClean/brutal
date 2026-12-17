@@ -1,4 +1,4 @@
-# FUTURE
+# FUTURE.md — brutal
 
 Backlog and ideas. No shipped items live here — move them to [CHANGELOG.md](CHANGELOG.md) on release.
 

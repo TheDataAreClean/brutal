@@ -16,12 +16,30 @@
   <meta name="twitter:description" content="hello, i am arpit. i am curious about everything.">
   <meta name="twitter:image" content="https://thedataareclean.com/assets/og-image.png">
   <script>try{var t=sessionStorage.getItem('theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" as="style">
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/SchibstedGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="application/rss+xml" title="arpit&#x27;s universe" href="feed.xml">
   <style>
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(assets/fonts/SchibstedGrotesk-400.woff2) format('woff2');
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url(assets/fonts/SchibstedGrotesk-500.woff2) format('woff2');
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(assets/fonts/SchibstedGrotesk-700.woff2) format('woff2');
+    }
     @font-face {
       font-family: 'Material Symbols Sharp';
       font-style: normal;
@@ -1304,7 +1322,7 @@
 
   <a class="skip-to-content" href="#main-content">Skip to content</a>
 
-  <div class="top-bar">
+  <header class="top-bar">
     <div class="nav-logo-wrap">
       <a class="nav-logo-home" href="" aria-label="Home"></a>
       <button type="button" class="nav-logo-season" onclick="toggleSeasons(event)" aria-label="Change accent color" aria-haspopup="true" aria-expanded="false" aria-controls="season-dropdown"></button>
@@ -1325,7 +1343,7 @@
       <span class="material-symbols-sharp icon-moon" aria-hidden="true">dark_mode</span>
       <span class="material-symbols-sharp icon-sun" aria-hidden="true">light_mode</span>
     </button>
-  </div>
+  </header>
 
   <nav>
     <a class="nav-link-box "  href="work/">work</a>
@@ -1333,7 +1351,7 @@
     <a class="nav-link-box "  href="play/">play</a>
   </nav>
 
-  <div class="content-box" id="main-content">
+  <main class="content-box" id="main-content">
   <!-- HERO -->
   <header class="hero">
     <h1>hello, i am <span class="name">arpit</span> !</h1>
@@ -1357,7 +1375,7 @@
       <span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY</a> · 2026</span>
     </div>
     </footer>
-  </div>
+  </main>
 
   <script type="application/json" id="site-data">{"seasons": [["#c84520", "#e87040"], ["#7d4abf", "#a878d8"], ["#8f64a9", "#b898d0"], ["#90700c", "#d8b030"], ["#c83020", "#e86040"], ["#887413", "#c8b030"], ["#c84568", "#e87898"], ["#c82852", "#f0456a"], ["#8040a8", "#a868c8"], ["#c5477a", "#e880a8"], ["#ab5f5f", "#d0a0a0"], ["#c02838", "#e85060"]], "season-names": ["Flame of Forest", "Jacaranda", "Pongamia", "Golden Shower", "Gulmohar", "Copper Pod", "Oleander", "Bougainvillea", "Purple Bauhinia", "Tabebuia Rosea", "Rain Tree", "Poinsettia"], "month-names": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "time-suffix": "IST", "pair-separator": "—", "temp-unit": "°C", "aqi-good": "Good", "aqi-moderate": "Moderate", "aqi-sensitive": "Unhealthy for some", "aqi-unhealthy": "Unhealthy", "aqi-poor": "Poor"}</script>
   <script>

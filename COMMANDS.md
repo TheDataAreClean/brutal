@@ -1,6 +1,6 @@
-# Commands
+# COMMANDS.md — brutal
 
-Quick reference for common tasks. Current version: see `git tag`.
+All runnable commands, copy-paste ready. Current version: see `git tag`.
 
 ---
 
@@ -32,6 +32,10 @@ python3 build.py --gen-monthly
 
 # Convert all PNG/JPG in assets/ to WebP and delete originals
 python3 build.py --optimize-images
+
+# Accessibility scan: axe on six built pages at 1440 and 390 (build first; serves dist/ itself)
+pip install playwright axe-playwright-python && playwright install chromium   # once; or set CHROMIUM_PATH
+python3 scripts/check_a11y.py
 ```
 
 ---
@@ -56,18 +60,13 @@ git push origin main
 
 ## Releases
 
+The version and changelog ship inside the change's own PR; the tag comes after it merges. Full steps: [the release skill](.claude/skills/release/SKILL.md).
+
 ```bash
-# Patch (content update, bug fix)
-git tag -a v4.0.1 -m "short description"
-git push origin v4.0.1
-
-# Minor (new feature or section)
-git tag -a v4.1.0 -m "short description"
-git push origin v4.1.0
-
-# Major (redesign)
-git tag -a v5.0.0 -m "short description"
-git push origin v5.0.0
+git checkout main && git pull
+git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z" && git push origin vX.Y.Z
+# majors only (vX.0.0):
+gh release create vX.0.0 --title vX.0.0 --notes-file <(scripts/release-notes.sh X.0.0) --latest
 
 # List all tags
 git tag | sort -V
@@ -76,9 +75,7 @@ git tag | sort -V
 git log $(git describe --tags --abbrev=0)..HEAD --oneline
 ```
 
-Versioning: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix.
-
-GitHub releases: only for minor and major. Patches don't need one.
+Versioning: **major** = redesign · **minor** = new feature/section/page · **patch** = content or bug fix. Every version gets a tag; only a major (`vX.0.0`) gets a GitHub release, with its CHANGELOG block as notes (`scripts/release-notes.sh X.0.0` prints it).
 
 ---
 
