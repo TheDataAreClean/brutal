@@ -3,3 +3,10 @@ __pycache__/
 .DS_Store
 *.pyc
 FUTURE.md
+
+# secrets (site standard S2)
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/

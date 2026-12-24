@@ -20,3 +20,7 @@ jobs:
           cache: 'pip'
       - run: pip install -r requirements.txt
       - run: python3 build.py
+      # Site standard S4: fail on a known vulnerability in the pinned packages
+      # CVE-2026-137940: Pillow 13.0.0 ImageMath crash, no fixed release yet; the
+      # build never calls ImageMath. Drop the ignore when Pillow is next bumped.
+      - run: pip install pip-audit && pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940

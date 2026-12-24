@@ -8,7 +8,7 @@ Everything is live: hover the components, switch to dark mode, or pick a season 
 
 ## fonts
 
-One typeface for everything, loaded from Google Fonts in three weights. Code uses the system monospace.
+One typeface for everything, served from the site itself in three weights. Code uses the system monospace.
 
 <!-- fonts | the quick brown fox jumps over the lazy dog, 0123456789 -->
 - font-sans: text, headings and interface. 400 by default, 500 for headings, 700 for names and labels.

@@ -6,11 +6,19 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ## UNRELEASED
 
-- docs: the working rules are in `AGENTS.md`, the cross-tool convention; `CLAUDE.md` imports it (`@AGENTS.md`) and holds only Claude-specific notes
-- Docs: the docs follow the site standard's shape (CLAUDE.md gains Quick facts, Before you push, Standard and Releases; README, COMMANDS and FUTURE headings match the other sites); the release steps move to `.claude/skills/release/SKILL.md`; every tag now gets a GitHub release; release headings read `## date (vX.Y.Z)`; `scripts/release-notes.sh` prints a version's block as release notes
+---
+
+## 2026-12-24 (v4.8.1)
+
+Site standard rollout: self-hosted fonts, page landmarks and checks on every pull request.
+
+- Docs: the working rules are in `AGENTS.md`, the cross-tool convention; `CLAUDE.md` imports it (`@AGENTS.md`) and holds only Claude-specific notes
+- Docs: the docs follow the site standard's shape (CLAUDE.md gains Quick facts, Before you push, Standard and Releases; README, COMMANDS and FUTURE headings match the other sites); the release steps move to `.claude/skills/release/SKILL.md`; every version is tagged and only majors get a GitHub release; release headings read `## date (vX.Y.Z)`; `scripts/release-notes.sh` prints a version's block as release notes
 - a11y: `scripts/check_a11y.py` scans six pages with axe at 1440 and 390 wide; it found and this fixes pages with no landmarks (the top bar is now a `<header>` and the content a `<main>`)
-- Perf: Schibsted Grotesk is served from `assets/fonts/` (latin 400/500/700 woff2, `font-display: swap`, the regular weight preloaded) instead of Google Fonts, so the page makes no third-party request for text
-- Chore: pull requests are built by `.github/workflows/check.yml` (the same build and smoke check as the deploy); Dependabot opens one pip PR and one grouped Actions PR a month; Pillow is pinned to 13.0.0 (it was `>=10.0.0`, so every build took the newest); Python 3.12 is read from `.python-version` by every workflow; `.editorconfig` records the indent per file type
+- Perf: Schibsted Grotesk is served from `assets/fonts/` (latin and latin-ext, 400/500/700 woff2, `font-display: swap`, the regular weight preloaded) instead of Google Fonts, so the page makes no third-party request for text
+- Chore: pull requests are built by `.github/workflows/check.yml` (the same build and smoke check as the deploy, plus `pip-audit`); Dependabot opens one pip PR and one grouped Actions PR a month; Pillow is pinned to 13.0.0 (it was `>=10.0.0`, so every build took the newest); Python 3.12 is read from `.python-version` by every workflow; `.editorconfig` records the indent per file type
+- Chore: `.gitignore` covers secret files; AGENTS.md records that security headers can't be set on GitHub Pages
+
 ---
 
 ## 2026-11-28 (v4.8.0)
