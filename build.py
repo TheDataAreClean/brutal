@@ -1263,7 +1263,7 @@ def parse_samples(md):
     }
 
 
-def style_blocks(css, template, labels, demo):
+def style_blocks(css, labels, demo):
     """Generated blocks for the style page (content/style.md), keyed by directive name.
 
     Every value comes from style.css (:root, the dark-mode rule and the @font-face weights)
@@ -1926,7 +1926,7 @@ def build():
     # Reference and style pages: the style page's specimens are drawn from content/samples.md
     reference_body = render_doc_page(reference_md)
     demo = parse_samples(read(CONTENT / 'samples.md'))
-    style_body = render_doc_page(style_md, style_blocks(css, template, labels, demo))
+    style_body = render_doc_page(style_md, style_blocks(css, labels, demo))
 
     project_pages = [
         (f'work/{f["slug"]}/index.html', render_project_page(md, labels), 'work', 2)

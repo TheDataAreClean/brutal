@@ -74,7 +74,7 @@ dist/            ← generated output, git-tracked, committed with source
 | `render_interests(md)` | interests.md | tag cloud |
 | `render_project_page(md, labels)` | projects/*.md | case study page |
 | `render_doc_page(md, blocks)` | reference.md / style.md | page body: `#` line as intro, `##` sections, ``` code, generated blocks |
-| `style_blocks(css, template, labels, demo)` | style.css, template.html, labels, samples | the generators behind `<!-- name \| arg -->` lines in style.md |
+| `style_blocks(css, labels, demo)` | style.css, labels, samples | the generators behind `<!-- name \| arg -->` lines in style.md |
 | `parse_samples(md)` | samples.md | demo content parsed with the real formats' parsers |
 | `render_feed(articles_md, project_mds, lately_archive_md, playground_md, site_url, site_title, site_desc, labels)` | articles + projects + lately-archive + playground | RSS 2.0 XML |
 | `render_meta(title, description, url, image_url, favicon)` | per-page values resolved in `build()` | `<title>` + OG/Twitter `<meta>` tags |
