@@ -8,6 +8,12 @@ Reverse-chronological. Versioning: **major** = redesign · **minor** = new featu
 
 ---
 
+## 2026-12-24 (v4.8.2)
+
+An old page removed.
+
+- Fix: the leftover `/play/photos/` page, no longer built or linked, is gone from `dist/`; it was still published and loaded Google Fonts
+
 ## 2026-12-24 (v4.8.1)
 
 Site standard rollout: self-hosted fonts, page landmarks and checks on every pull request.
