@@ -16,12 +16,54 @@
   <meta name="twitter:description" content="How do you build a digital platform that advances understanding of India through data?">
   <meta name="twitter:image" content="https://thedataareclean.com/assets/og/work/data-for-india-product.png">
   <script>try{var t=sessionStorage.getItem('theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" as="style">
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../assets/fonts/SchibstedGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="application/rss+xml" title="arpit&#x27;s universe" href="../../feed.xml">
   <style>
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(../../assets/fonts/SchibstedGrotesk-400.woff2) format('woff2');
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url(../../assets/fonts/SchibstedGrotesk-500.woff2) format('woff2');
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(../../assets/fonts/SchibstedGrotesk-700.woff2) format('woff2');
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(../../assets/fonts/SchibstedGrotesk-ext-400.woff2) format('woff2');
+      unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url(../../assets/fonts/SchibstedGrotesk-ext-500.woff2) format('woff2');
+      unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(../../assets/fonts/SchibstedGrotesk-ext-700.woff2) format('woff2');
+      unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+    }
     @font-face {
       font-family: 'Material Symbols Sharp';
       font-style: normal;
@@ -1304,7 +1346,7 @@
 
   <a class="skip-to-content" href="#main-content">Skip to content</a>
 
-  <div class="top-bar">
+  <header class="top-bar">
     <div class="nav-logo-wrap">
       <a class="nav-logo-home" href="../../" aria-label="Home"></a>
       <button type="button" class="nav-logo-season" onclick="toggleSeasons(event)" aria-label="Change accent color" aria-haspopup="true" aria-expanded="false" aria-controls="season-dropdown"></button>
@@ -1325,7 +1367,7 @@
       <span class="material-symbols-sharp icon-moon" aria-hidden="true">dark_mode</span>
       <span class="material-symbols-sharp icon-sun" aria-hidden="true">light_mode</span>
     </button>
-  </div>
+  </header>
 
   <nav>
     <a class="nav-link-box active" aria-current="page" href="../../work/">work</a>
@@ -1333,7 +1375,7 @@
     <a class="nav-link-box "  href="../../play/">play</a>
   </nav>
 
-  <div class="content-box" id="main-content">
+  <main class="content-box" id="main-content">
   <!-- PROJECT DETAIL -->
   <section class="project-header">
     <h1 class="project-problem-heading">How do you build a digital platform that advances understanding of India through data?</h1>
@@ -1428,7 +1470,7 @@
       <span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY</a> · 2026</span>
     </div>
     </footer>
-  </div>
+  </main>
 
   <script type="application/json" id="site-data">{"seasons": [["#c84520", "#e87040"], ["#7d4abf", "#a878d8"], ["#8f64a9", "#b898d0"], ["#90700c", "#d8b030"], ["#c83020", "#e86040"], ["#887413", "#c8b030"], ["#c84568", "#e87898"], ["#c82852", "#f0456a"], ["#8040a8", "#a868c8"], ["#c5477a", "#e880a8"], ["#ab5f5f", "#d0a0a0"], ["#c02838", "#e85060"]], "season-names": ["Flame of Forest", "Jacaranda", "Pongamia", "Golden Shower", "Gulmohar", "Copper Pod", "Oleander", "Bougainvillea", "Purple Bauhinia", "Tabebuia Rosea", "Rain Tree", "Poinsettia"], "month-names": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "time-suffix": "IST", "pair-separator": "—", "temp-unit": "°C", "aqi-good": "Good", "aqi-moderate": "Moderate", "aqi-sensitive": "Unhealthy for some", "aqi-unhealthy": "Unhealthy", "aqi-poor": "Poor"}</script>
   <script>

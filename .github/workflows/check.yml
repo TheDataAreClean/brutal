@@ -1,0 +1,26 @@
+name: Check
+
+# Site standard Q1: every pull request runs the build the deploy runs
+# (build.py ends with its own smoke check), without deploying.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: '.python-version'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - run: python3 build.py
+      # Site standard S4: fail on a known vulnerability in the pinned packages
+      # CVE-2026-137940: Pillow 13.0.0 ImageMath crash, no fixed release yet; the
+      # build never calls ImageMath. Drop the ignore when Pillow is next bumped.
+      - run: pip install pip-audit && pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940

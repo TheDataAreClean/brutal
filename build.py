@@ -1263,10 +1263,10 @@ def parse_samples(md):
     }
 
 
-def style_blocks(css, template, labels, demo):
+def style_blocks(css, labels, demo):
     """Generated blocks for the style page (content/style.md), keyed by directive name.
 
-    Every value comes from style.css (:root and the dark-mode rule), template.html (font weights)
+    Every value comes from style.css (:root, the dark-mode rule and the @font-face weights)
     or build.py (SEASONS, ICON_NAMES), so the page can't drift from the real thing. Copy (notes,
     sample text, headings) stays in style.md and labels.md. `demo` holds the sample content
     (parse_samples) the component specimens are drawn from.
@@ -1303,8 +1303,9 @@ def style_blocks(css, template, labels, demo):
         return [escape(light.get(name, ''))]
 
     def fonts(sample, items):
-        weights = re.search(r'wght@([\d;]+)', template)
-        weights = weights.group(1).split(';') if weights else ['400']
+        # the text font's weights are the ones style.css has @font-face rules for
+        faces = [f for f in re.findall(r'@font-face\s*{([^}]*)}', css) if 'Schibsted Grotesk' in f]
+        weights = sorted({w for f in faces for w in re.findall(r'font-weight:\s*(\d+);', f)}) or ['400']
         rows = []
         for name, note in _token_items(items):
             ws = weights if name == 'font-sans' else ['400']
@@ -1925,7 +1926,7 @@ def build():
     # Reference and style pages: the style page's specimens are drawn from content/samples.md
     reference_body = render_doc_page(reference_md)
     demo = parse_samples(read(CONTENT / 'samples.md'))
-    style_body = render_doc_page(style_md, style_blocks(css, template, labels, demo))
+    style_body = render_doc_page(style_md, style_blocks(css, labels, demo))
 
     project_pages = [
         (f'work/{f["slug"]}/index.html', render_project_page(md, labels), 'work', 2)

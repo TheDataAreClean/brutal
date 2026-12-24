@@ -1,4 +1,4 @@
-# APP — brutal
+# APP.md — brutal
 
 Technical reference for the portfolio build system. See [README.md](README.md) for quickstart.
 
@@ -74,7 +74,7 @@ dist/            ← generated output, git-tracked, committed with source
 | `render_interests(md)` | interests.md | tag cloud |
 | `render_project_page(md, labels)` | projects/*.md | case study page |
 | `render_doc_page(md, blocks)` | reference.md / style.md | page body: `#` line as intro, `##` sections, ``` code, generated blocks |
-| `style_blocks(css, template, labels, demo)` | style.css, template.html, labels, samples | the generators behind `<!-- name \| arg -->` lines in style.md |
+| `style_blocks(css, labels, demo)` | style.css, labels, samples | the generators behind `<!-- name \| arg -->` lines in style.md |
 | `parse_samples(md)` | samples.md | demo content parsed with the real formats' parsers |
 | `render_feed(articles_md, project_mds, lately_archive_md, playground_md, site_url, site_title, site_desc, labels)` | articles + projects + lately-archive + playground | RSS 2.0 XML |
 | `render_meta(title, description, url, image_url, favicon)` | per-page values resolved in `build()` | `<title>` + OG/Twitter `<meta>` tags |
@@ -410,12 +410,15 @@ The footer shows live Bengaluru data via [Open-Meteo](https://open-meteo.com/) (
 
 ## Deploy
 
-Three GitHub Actions workflows:
+Four GitHub Actions workflows:
 
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `pages.yml` | push to `main`, and the 1st of every month | Runs `build.py`, deploys `dist/` to GitHub Pages (the monthly run refreshes the seasonal OG image and footer) |
+| `check.yml` | every pull request | Runs `build.py` (with its smoke check) the way the deploy does; deploys nothing |
 | `lately-reminder.yml` | every Sunday 9am IST | Opens a GitHub issue to update `lately.md` (skips if one is already open) |
 | `playground-screenshots.yml` | 1st of every month, or manual | Runs `scripts/screenshot_playground.py`, rebuilds, and opens a PR (`bot/playground-screenshots`) with refreshed playground thumbnails. The repo needs Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" |
+
+Dependabot (`.github/dependabot.yml`) opens one pip PR and one grouped Actions PR a month. Python's version is in `.python-version`, which every workflow reads.
 
 Custom domain via `CNAME`. `dist/` is git-tracked and committed alongside source.
